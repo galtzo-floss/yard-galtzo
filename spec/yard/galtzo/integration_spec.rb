@@ -77,7 +77,7 @@ RSpec.describe "YARD integration" do
 
       stdout, stderr, status = Open3.capture3(
         {"RUBYLIB" => File.join(repo_root, "lib")},
-        "bundle", "exec", "yard", "doc",
+        RbConfig.ruby, Gem.bin_path("yard", "yard"), "doc",
         "--plugin", "galtzo",
         "--readme", "README.md",
         "--markup", "markdown",
@@ -127,7 +127,7 @@ RSpec.describe "YARD integration" do
 
       _stdout, stderr, status = Open3.capture3(
         {"RUBYLIB" => File.join(repo_root, "lib")},
-        "bundle", "exec", "yard", "doc",
+        RbConfig.ruby, Gem.bin_path("yard", "yard"), "doc",
         "--plugin", "galtzo",
         "--readme", "README.md",
         "--output-dir", out_dir,
@@ -151,6 +151,7 @@ RSpec.describe "YARD integration" do
       write_fixture_project(fixture_dir, include_stats: true)
 
       _out, err, build_status = Open3.capture3(
+        {"SKIP_GEM_SIGNING" => "true", "RUBYOPT" => nil, "BUNDLE_GEMFILE" => nil, "BUNDLE_BIN_PATH" => nil, "BUNDLER_SETUP" => nil},
         "gem", "build", "yard-galtzo.gemspec", "--output", gem_file,
         chdir: repo_root
       )
@@ -159,7 +160,11 @@ RSpec.describe "YARD integration" do
       # Install yard-galtzo into an isolated GEM_HOME using already-installed yard in GEM_PATH
       env = {
         "GEM_HOME" => gem_home,
-        "GEM_PATH" => [gem_home, *Gem.path].uniq.join(File::PATH_SEPARATOR)
+        "GEM_PATH" => [gem_home, *Gem.path].uniq.join(File::PATH_SEPARATOR),
+        "RUBYOPT" => nil,
+        "BUNDLE_GEMFILE" => nil,
+        "BUNDLE_BIN_PATH" => nil,
+        "BUNDLER_SETUP" => nil
       }
 
       _out, err, install_status = Open3.capture3(

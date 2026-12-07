@@ -78,6 +78,8 @@ Gem::Specification.new do |spec|
   # kettle-jem:freeze
   # Keep locally built native binaries out of release packages.
   spec.files.reject! { |path| path.end_with?(".bundle", ".so", ".dylib", ".dll", ".o", ".a") }
+  # Ship flappy-board asset provenance with the package (referenced from README).
+  spec.files |= ["NOTICE.md"]
   # kettle-jem:unfreeze
   spec.rdoc_options += [
     "--title",

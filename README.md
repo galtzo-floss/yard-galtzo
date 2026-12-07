@@ -16,6 +16,16 @@
 
 ## 🌻 Synopsis <a href="https://discord.gg/3qme4XHNKN"><img alt="Galtzo FLOSS Logo by Aboling0, CC BY-SA 4.0" src="https://logos.galtzo.com/assets/images/galtzo-floss/avatar-128px.svg" width="8%" align="right"/></a> <a href="https://ruby-toolbox.com"><img alt="ruby-lang Logo, Yukihiro Matsumoto, Ruby Visual Identity Team, CC BY-SA 2.5" src="https://logos.galtzo.com/assets/images/ruby-lang/avatar-128px.svg" width="8%" align="right"/></a>
 
+A public MIT-licensed YARD plugin that applies the shared Galtzo header, compact [`flappy-board`](https://github.com/galtzo-floss/flappy-board) gem statistics strip, and System / Light / Dark theming across generated YARD documentation and navigation frames.
+
+- **Zero-Node runtime**: Pre-built CSS (`css/yard_galtzo.css`) and JS (`js/yard_galtzo.js`) are packaged inside the RubyGem so consumers generate docs offline without Node.js, npm credentials, or a Svelte toolchain.
+- **Shared Galtzo header**: Wordmark, configurable navigation with active state, visible `System / Light / Dark` theme control, and a compact split-flap stats slot below navigation.
+- **Full light/dark YARD theming**: System preference applies before scripts run and responds to OS changes; explicit overrides persist per origin and stay synchronized across the main document and same-origin class/method/file navigation iframe.
+- **No-JS baseline**: Ordinary links, system colors, and the first stats row render statically in HTML.
+- **Version-aware stats snapshots**: Offline-first `.yard-galtzo-stats.json` input distinguishing documented version vs. latest stable release, clearly labeled download counts and snapshot date, and graceful omission of missing metrics.
+
+Supports YARD `>= 0.9.34, < 1.0`.
+
 ## ✨ Installation
 
 Install the gem and add to the application's Gemfile by executing:
@@ -31,6 +41,26 @@ gem install yard-galtzo
 ```
 
 ## ⚙️ Configuration
+
+Create `.yard-galtzo.yml` in your gem root to customize navigation or stats path:
+
+```yaml
+wordmark: Galtzo FLOSS
+home_url: https://galtzo.com
+stats_file: .yard-galtzo-stats.json
+interval: 5000
+board_enabled: true
+nav:
+  - label: Galtzo
+    href: https://galtzo.com
+  - label: Docs
+    href: index.html
+    active: true
+  - label: GitHub
+    href: https://github.com/galtzo-floss
+```
+
+Environment overrides: `YARD_GALTZO_STATS`, `YARD_GALTZO_WORDMARK`, `YARD_GALTZO_HOME_URL`.
 
 ## 🔧 Basic Usage
 
@@ -82,27 +112,27 @@ yard doc --plugin galtzo
 
 4. Run `bundle exec rake yard` (or `bundle exec yard doc`) and commit `.yard-galtzo-stats.json` alongside regenerated `docs/`.
 
-### Configuration (Optional)
+### Stats Snapshots
 
-Create `.yard-galtzo.yml` in your gem root to customize navigation or stats path:
+Generate or refresh a dated stats snapshot from RubyGems:
 
-```yaml
-wordmark: Galtzo FLOSS
-home_url: https://galtzo.com
-stats_file: .yard-galtzo-stats.json
-interval: 5000
-board_enabled: true
-nav:
-  - label: Galtzo
-    href: https://galtzo.com
-  - label: Docs
-    href: index.html
-    active: true
-  - label: GitHub
-    href: https://github.com/galtzo-floss
+```bash
+yard-galtzo-stats --gem yard-timekeeper --documented-version 0.2.1 --output .yard-galtzo-stats.json
 ```
 
-Environment overrides: `YARD_GALTZO_STATS`, `YARD_GALTZO_WORDMARK`, `YARD_GALTZO_HOME_URL`.
+See [docs/STATS_SCHEMA.md](docs/STATS_SCHEMA.md) for the full JSON schema, 30-day download derivation rules, and offline fixture workflow.
+
+### Regenerating Built Assets (Maintainers)
+
+Built assets live in `lib/yard/galtzo/templates/default/fulldoc/html/` and are committed so gem builds require no Node.js. To regenerate them from the pinned `flappy-board` revision in `frontend/package.json`:
+
+```bash
+cd frontend
+npm install
+npm run build
+```
+
+See [NOTICE.md](NOTICE.md) for asset provenance and licensing.
 
 ## 🦷 FLOSS Funding
 
