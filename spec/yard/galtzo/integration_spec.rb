@@ -167,17 +167,22 @@ RSpec.describe "YARD integration" do
       )
       expect(install_status.success?).to be(true), "gem install failed: #{err}"
 
-      # Strip node/npm from PATH to prove Node is not required at doc generation time
+      # Strip node/npm and Bundler repo overrides to prove the packaged gem works standalone without Node
       ruby_bin_dir = File.dirname(RbConfig.ruby)
+      yard_bin = Gem.bin_path("yard", "yard")
       clean_env = env.merge(
         "PATH" => [File.join(gem_home, "bin"), ruby_bin_dir, "/usr/bin", "/bin"].join(File::PATH_SEPARATOR),
-        "RUBYLIB" => nil
+        "RUBYLIB" => nil,
+        "RUBYOPT" => nil,
+        "BUNDLE_GEMFILE" => nil,
+        "BUNDLE_BIN_PATH" => nil
       )
 
       out_dir = File.join(fixture_dir, "doc")
       stdout, stderr, run_status = Open3.capture3(
         clean_env,
-        "yard", "doc",
+        RbConfig.ruby,
+        yard_bin, "doc",
         "--plugin", "galtzo",
         "--readme", "README.md",
         "--output-dir", out_dir,
