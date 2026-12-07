@@ -7,8 +7,7 @@ or a Svelte toolchain.
 ## Bundled Components & Assets
 
 1. **flappy-board**
-   - Source: <https://github.com/galtzo-floss/flappy-board>
-   - Pinned revision: `dbca503a55bebb4feb20d8b3d68ef3dfcee1bb37`
+   - Source: <https://github.com/galtzo-floss/flappy-board> (`flappy-board@^0.2.0` on npm)
    - Origin: Extracted from Palmyra (`9thBit-llc/palmyra`); MIT licensing
      authorized by the copyright owner.
    - License: MIT

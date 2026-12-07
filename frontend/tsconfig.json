@@ -6,10 +6,7 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["vite/client"],
-    "paths": {
-      "flappy-board": ["./.cache/flappy-board/src/lib/index.ts"]
-    }
+    "types": ["vite/client"]
   },
   "include": ["src/**/*.ts", "src/**/*.svelte"]
 }

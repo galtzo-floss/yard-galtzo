@@ -5,12 +5,11 @@
   "type": "module",
   "description": "Maintainer asset build pipeline for yard-galtzo (outputs pre-built JS/CSS into the RubyGem).",
   "scripts": {
-    "prepare:flappy": "node scripts/sync-flappy-board.mjs",
-    "build": "npm run prepare:flappy && vite build",
+    "build": "vite build",
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "flappy-board": "github:galtzo-floss/flappy-board#dbca503a55bebb4feb20d8b3d68ef3dfcee1bb37",
+    "flappy-board": "^0.2.0",
     "svelte": "^5.0.0"
   },
   "devDependencies": {
