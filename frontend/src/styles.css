@@ -493,9 +493,13 @@ dl.box dd.r2 {
 
 .box_info a.showAll,
 .box_info a.inheritanceTree,
+.box_info dd a.defines,
+.box_info a.more,
 dl.box a.showAll,
 #content small a.summary_toggle,
-#content a.summary_toggle {
+#content a.summary_toggle,
+#content small a.constants_summary_toggle,
+#content a.constants_summary_toggle {
   background: var(--yg-bg-elevated);
   border: 1px solid var(--yg-border-strong);
   color: var(--yg-link);
@@ -503,9 +507,13 @@ dl.box a.showAll,
 
 .box_info a.showAll:hover,
 .box_info a.inheritanceTree:hover,
+.box_info dd a.defines:hover,
+.box_info a.more:hover,
 dl.box a.showAll:hover,
 #content small a.summary_toggle:hover,
-#content a.summary_toggle:hover {
+#content a.summary_toggle:hover,
+#content small a.constants_summary_toggle:hover,
+#content a.constants_summary_toggle:hover {
   background: var(--yg-accent-soft);
   border-color: var(--yg-accent);
   color: var(--yg-accent);
