@@ -1,0 +1,50 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "date"
+require "json"
+require "optparse"
+require_relative "../lib/yard/galtzo/version"
+require_relative "../lib/yard/galtzo/stats_fetcher"
+
+options = {
+  output: ".yard-galtzo-stats.json",
+  date: Date.today.iso8601
+}
+
+parser = OptionParser.new do |opts|
+  opts.banner = "Usage: yard-galtzo-stats --gem GEM_NAME [options]"
+
+  opts.on("--gem NAME", "RubyGems gem name (required)") { |v| options[:gem] = v }
+  opts.on("--documented-version VERSION", "Version currently being documented") { |v| options[:documented_version] = v }
+  opts.on("--history PATH", "JSON file of dated download history [{date, downloads}, ...]") { |v| options[:history] = v }
+  opts.on("--date YYYY-MM-DD", "Snapshot date (default: today)") { |v| options[:date] = v }
+  opts.on("--output PATH", "Output snapshot JSON path (default: .yard-galtzo-stats.json)") { |v| options[:output] = v }
+  opts.on("-v", "--version", "Print version") do
+    puts "yard-galtzo #{Yard::Galtzo::VERSION}"
+    exit 0
+  end
+end
+
+parser.parse!(ARGV)
+
+if options[:gem].to_s.strip.empty?
+  warn parser.to_s
+  exit 1
+end
+
+history = nil
+if options[:history] && File.file?(options[:history])
+  history = JSON.parse(File.read(options[:history], encoding: "UTF-8"))
+end
+
+fetcher = Yard::Galtzo::StatsFetcher.new
+snapshot = fetcher.fetch(
+  gem_name: options[:gem],
+  documented_version: options[:documented_version],
+  snapshot_date: options[:date],
+  history: history
+)
+
+File.write(options[:output], "#{snapshot.to_json}\n", encoding: "UTF-8")
+puts "Wrote #{options[:output]} (#{snapshot.to_board_rows.length} board rows)"
