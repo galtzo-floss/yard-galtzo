@@ -30,7 +30,7 @@ RSpec.describe Yard::Galtzo::Config do
         YAML
       )
 
-      cfg = described_class.load(root: dir, env: { "YARD_GALTZO_HOME_URL" => "https://example.org" })
+      cfg = described_class.load(root: dir, env: {"YARD_GALTZO_HOME_URL" => "https://example.org"})
       expect(cfg.wordmark).to eq("Custom Brand")
       expect(cfg.home_url).to eq("https://example.org")
       expect(cfg.stats_file).to eq(File.join(dir, "config/stats.json"))

@@ -40,8 +40,8 @@ RSpec.describe Yard::Galtzo::StatsFetcher do
   describe "#build_snapshot" do
     it "builds a version-aware snapshot and picks min_ruby_version for the documented version" do
       history = [
-        { "date" => "2026-11-06", "downloads" => 13_500 },
-        { "date" => "2026-12-01", "downloads" => 14_800 }
+        {"date" => "2026-11-06", "downloads" => 13_500},
+        {"date" => "2026-12-01", "downloads" => 14_800}
       ]
 
       snapshot = fetcher.build_snapshot(
@@ -64,7 +64,7 @@ RSpec.describe Yard::Galtzo::StatsFetcher do
     end
 
     it "omits downloads_30d when history is missing or outside the 25-35 day window" do
-      too_recent = [{ "date" => "2026-12-01", "downloads" => 14_800 }]
+      too_recent = [{"date" => "2026-12-01", "downloads" => 14_800}]
 
       snapshot = fetcher.build_snapshot(
         gem_name: "yard-timekeeper",

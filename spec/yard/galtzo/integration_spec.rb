@@ -76,7 +76,7 @@ RSpec.describe "YARD integration" do
       out_dir = File.join(dir, "doc")
 
       stdout, stderr, status = Open3.capture3(
-        { "RUBYLIB" => File.join(repo_root, "lib") },
+        {"RUBYLIB" => File.join(repo_root, "lib")},
         "bundle", "exec", "yard", "doc",
         "--plugin", "galtzo",
         "--readme", "README.md",
@@ -126,7 +126,7 @@ RSpec.describe "YARD integration" do
       out_dir = File.join(dir, "doc")
 
       _stdout, stderr, status = Open3.capture3(
-        { "RUBYLIB" => File.join(repo_root, "lib") },
+        {"RUBYLIB" => File.join(repo_root, "lib")},
         "bundle", "exec", "yard", "doc",
         "--plugin", "galtzo",
         "--readme", "README.md",

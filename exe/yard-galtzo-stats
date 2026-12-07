@@ -4,8 +4,8 @@
 require "date"
 require "json"
 require "optparse"
-require_relative "../lib/yard/galtzo/version"
-require_relative "../lib/yard/galtzo/stats_fetcher"
+require "yard/galtzo/version"
+require "yard/galtzo/stats_fetcher"
 
 options = {
   output: ".yard-galtzo-stats.json",
@@ -29,7 +29,7 @@ end
 parser.parse!(ARGV)
 
 if options[:gem].to_s.strip.empty?
-  warn parser.to_s
+  warn parser
   exit 1
 end
 

@@ -18,11 +18,11 @@ RSpec.describe Yard::Galtzo::StatsSnapshot do
 
       rows = snapshot.to_board_rows
       expect(rows).to eq([
-        { "label" => "VERSION", "value" => "v0.2.1 (latest)", "href" => "https://rubygems.org/gems/yard-timekeeper" },
-        { "label" => "RELEASED", "value" => "2026-11-20", "href" => "https://rubygems.org/gems/yard-timekeeper" },
-        { "label" => "DOWNLOADS (2026-12-06)", "value" => "12,345", "href" => "https://rubygems.org/gems/yard-timekeeper" },
-        { "label" => "30D DOWNLOADS", "value" => "1,234", "href" => "https://rubygems.org/gems/yard-timekeeper" },
-        { "label" => "MIN RUBY", "value" => ">= 3.2.0", "href" => "https://rubygems.org/gems/yard-timekeeper" }
+        {"label" => "VERSION", "value" => "v0.2.1 (latest)", "href" => "https://rubygems.org/gems/yard-timekeeper"},
+        {"label" => "RELEASED", "value" => "2026-11-20", "href" => "https://rubygems.org/gems/yard-timekeeper"},
+        {"label" => "DOWNLOADS (2026-12-06)", "value" => "12,345", "href" => "https://rubygems.org/gems/yard-timekeeper"},
+        {"label" => "30D DOWNLOADS", "value" => "1,234", "href" => "https://rubygems.org/gems/yard-timekeeper"},
+        {"label" => "MIN RUBY", "value" => ">= 3.2.0", "href" => "https://rubygems.org/gems/yard-timekeeper"}
       ])
     end
 
@@ -54,12 +54,12 @@ RSpec.describe Yard::Galtzo::StatsSnapshot do
     end
 
     it "returns an empty array for missing or invalid files without raising" do
-      expect(described_class.from_file("/nonexistent/stats.json").to_board_rows).to eq([])
+      expect(described_class.from_file("/nonexistent/stats.json").to_board_rows).to be_empty
 
       Tempfile.create(["bad-stats", ".json"]) do |file|
         file.write("{ not json")
         file.flush
-        expect(described_class.from_file(file.path).to_board_rows).to eq([])
+        expect(described_class.from_file(file.path).to_board_rows).to be_empty
       end
     end
   end

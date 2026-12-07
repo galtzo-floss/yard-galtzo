@@ -12,11 +12,11 @@ module Yard
       DEFAULT_INTERVAL = 5000
 
       DEFAULT_NAV = [
-        { "label" => "Galtzo", "href" => "https://galtzo.com" },
-        { "label" => "Docs", "href" => "index.html", "active" => true },
-        { "label" => "GitHub", "href" => "https://github.com/galtzo-floss" },
-        { "label" => "RubyGems", "href" => "https://rubygems.org/profiles/pboling" },
-        { "label" => "Discord", "href" => "https://discord.gg/3qme4XHNKN" }
+        {"label" => "Galtzo", "href" => "https://galtzo.com"},
+        {"label" => "Docs", "href" => "index.html", "active" => true},
+        {"label" => "GitHub", "href" => "https://github.com/galtzo-floss"},
+        {"label" => "RubyGems", "href" => "https://rubygems.org/profiles/pboling"},
+        {"label" => "Discord", "href" => "https://discord.gg/3qme4XHNKN"}
       ].freeze
 
       attr_reader :wordmark, :home_url, :nav, :stats_file, :interval, :board_enabled
@@ -48,7 +48,7 @@ module Yard
       private
 
       def normalize_nav(raw_nav)
-        items = raw_nav.is_a?(Array) && !raw_nav.empty? ? raw_nav : DEFAULT_NAV
+        items = (raw_nav.is_a?(Array) && !raw_nav.empty?) ? raw_nav : DEFAULT_NAV
         items.filter_map do |item|
           next unless item.is_a?(Hash)
 

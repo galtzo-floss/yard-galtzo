@@ -9,18 +9,18 @@ module Yard
       SCHEMA_VERSION = 1
 
       attr_reader :schema_version,
-                  :gem_name,
-                  :documented_version,
-                  :snapshot_date,
-                  :latest_stable_version,
-                  :latest_stable_release_date,
-                  :min_ruby_version,
-                  :lifetime_downloads,
-                  :downloads_30d,
-                  :first_release_date,
-                  :release_count,
-                  :yard_coverage,
-                  :rubygems_url
+        :gem_name,
+        :documented_version,
+        :snapshot_date,
+        :latest_stable_version,
+        :latest_stable_release_date,
+        :min_ruby_version,
+        :lifetime_downloads,
+        :downloads_30d,
+        :first_release_date,
+        :release_count,
+        :yard_coverage,
+        :rubygems_url
 
       def self.empty
         new({})
@@ -160,7 +160,7 @@ module Yard
       private
 
       def build_row(label, value, href)
-        row = { "label" => label, "value" => value }
+        row = {"label" => label, "value" => value}
         row["href"] = href if href
         row
       end

@@ -1,0 +1,16 @@
+{
+  "lib/yard/galtzo.rb:2287910168": [
+    [15, 9, 7, "ThreadSafety/ClassInstanceVariable: Avoid class instance variables.", 651502127],
+    [19, 9, 7, "ThreadSafety/ClassInstanceVariable: Avoid class instance variables.", 651502127],
+    [20, 9, 9, "ThreadSafety/ClassInstanceVariable: Avoid class instance variables.", 1204115753],
+    [21, 9, 7, "ThreadSafety/ClassInstanceVariable: Avoid class instance variables.", 651502127],
+    [25, 9, 9, "ThreadSafety/ClassInstanceVariable: Avoid class instance variables.", 1204115753]
+  ],
+  "lib/yard/galtzo/stats_fetcher.rb:748557995": [
+    [84, 23, 74, "Style/ComparableBetween: Prefer `days_ago.between?(DEFAULT_WINDOW_MIN_DAYS, DEFAULT_WINDOW_MAX_DAYS)` over logical comparison.", 2708078393],
+    [87, 9, 58, "Lint/ShadowedException: Do not shadow rescued Exceptions.", 3265224340]
+  ],
+  "spec/yard/galtzo/integration_spec.rb:3959547910": [
+    [7, 16, 18, "RSpec/DescribeClass: The first argument to describe should be the class or module being tested.", 2484136309]
+  ]
+}
