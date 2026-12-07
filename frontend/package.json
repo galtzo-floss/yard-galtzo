@@ -10,7 +10,7 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "flappy-board": "github:galtzo-floss/flappy-board#f51f27aaabf565e4a5979a83bfaa3eba3c8deef9",
+    "flappy-board": "github:galtzo-floss/flappy-board#dbca503a55bebb4feb20d8b3d68ef3dfcee1bb37",
     "svelte": "^5.0.0"
   },
   "devDependencies": {

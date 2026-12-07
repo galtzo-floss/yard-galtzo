@@ -8,7 +8,7 @@ or a Svelte toolchain.
 
 1. **flappy-board**
    - Source: <https://github.com/galtzo-floss/flappy-board>
-   - Pinned revision: `f51f27aaabf565e4a5979a83bfaa3eba3c8deef9`
+   - Pinned revision: `dbca503a55bebb4feb20d8b3d68ef3dfcee1bb37`
    - Origin: Extracted from Palmyra (`9thBit-llc/palmyra`); MIT licensing
      authorized by the copyright owner.
    - License: MIT

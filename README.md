@@ -36,6 +36,38 @@ yard doc --plugin galtzo
 
 `yard-galtzo` uses uniquely named assets (`css/yard_galtzo.css` and `js/yard_galtzo.js`) and extends YARD's `stylesheets` / `javascripts` hooks via `super`, so it coexists cleanly with `yard-fence`, `yard-yaml`, `yard-timekeeper`, `yard-junk`, and `yard-relative_markdown_links`.
 
+### Opt-In Recipe for Galtzo Gems
+
+1. Add `yard-galtzo` to your documentation gemfile (e.g. `gemfiles/modular/documentation.gemfile`):
+
+   ```ruby
+   gem "yard-galtzo", github: "galtzo-floss/yard-galtzo", require: false
+   # Once published to RubyGems:
+   # gem "yard-galtzo", "~> 0.1", require: false
+   ```
+
+2. Add `--plugin galtzo` to `.yardopts` alongside existing plugins:
+
+   ```text
+   --plugin fence
+   -e yard/fence/hoist.rb
+   --plugin yaml
+   --plugin junk
+   --plugin relative_markdown_links
+   --plugin galtzo
+   ```
+
+3. Generate (or refresh) the gem's offline stats snapshot so the compact board rotates through metrics for this gem only:
+
+   ```bash
+   bundle exec yard-galtzo-stats \
+     --gem your-gem-name \
+     --documented-version 1.0.0 \
+     --output .yard-galtzo-stats.json
+   ```
+
+4. Run `bundle exec rake yard` (or `bundle exec yard doc`) and commit `.yard-galtzo-stats.json` alongside regenerated `docs/`.
+
 ### Configuration (Optional)
 
 Create `.yard-galtzo.yml` in your gem root to customize navigation or stats path:
