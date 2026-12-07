@@ -1,29 +1,29 @@
 # frozen_string_literal: true
 
-RSpec.describe "yard-galtzo layout/html template hooks" do
-  SETUP_FILE = File.expand_path(
-    "../../../../../../../lib/yard/galtzo/templates/default/layout/html/setup.rb",
-    __dir__
+LAYOUT_SETUP_FILE = File.expand_path(
+  "../../../../../../../lib/yard/galtzo/templates/default/layout/html/setup.rb",
+  __dir__
+)
+
+# Wrapper module with the galtzo template hooks layered over the default
+# YARD layout/html template. `load` with a wrap module gives SimpleCov real
+# coverage of the setup file. It must happen exactly once per process,
+# because reloading a file resets its coverage counters.
+LAYOUT_TEMPLATE_WRAPPER = begin
+  parent = YARD::Templates::Engine.template!(
+    "layout/html",
+    File.join(YARD::ROOT, "..", "templates", "default", "layout", "html")
   )
+  wrapper = Module.new
+  wrapper.include(parent)
+  load(LAYOUT_SETUP_FILE, wrapper)
+  wrapper
+end
 
-  # Wrapper module with the galtzo template hooks layered over the default
-  # YARD layout/html template. `load` with a wrap module gives SimpleCov real
-  # coverage of the setup file. It must happen exactly once per process,
-  # because reloading a file resets its coverage counters.
-  WRAPPER = begin
-    parent = YARD::Templates::Engine.template!(
-      "layout/html",
-      File.join(YARD::ROOT, "..", "templates", "default", "layout", "html")
-    )
-    wrapper = Module.new
-    wrapper.include(parent)
-    load(SETUP_FILE, wrapper)
-    wrapper
-  end
-
+RSpec.describe(LAYOUT_TEMPLATE_WRAPPER) do
   let(:template) do
     Object.new
-      .extend(WRAPPER)
+      .extend(described_class)
       .extend(YARD::Templates::Helpers::HtmlHelper)
   end
 
@@ -46,8 +46,7 @@ RSpec.describe "yard-galtzo layout/html template hooks" do
     end
 
     before do
-      allow(Yard::Galtzo).to receive(:config).and_return(config)
-      allow(Yard::Galtzo).to receive(:snapshot).and_return(snapshot)
+      allow(Yard::Galtzo).to receive_messages(config: config, snapshot: snapshot)
     end
 
     it "exposes the config and snapshot to templates" do
@@ -70,7 +69,7 @@ RSpec.describe "yard-galtzo layout/html template hooks" do
       let(:board_enabled) { false }
 
       it "returns no rows" do
-        expect(template.send(:galtzo_board_rows)).to eq([])
+        expect(template.send(:galtzo_board_rows)).to be_empty
       end
     end
   end

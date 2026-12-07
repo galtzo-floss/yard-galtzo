@@ -13,7 +13,8 @@ RSpec.describe Yard::Galtzo do
       Dir.mktmpdir do |dir|
         described_class.reload_config!(root: dir, env: {"YARD_GALTZO_WORDMARK" => "Custom Brand"})
         expect(described_class.config.wordmark).to eq("Custom Brand")
-        expect(described_class.config).to be(described_class.config)
+        config = described_class.config
+        expect(config).to be(described_class.config)
       end
     end
   end

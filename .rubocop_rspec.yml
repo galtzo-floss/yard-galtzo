@@ -53,3 +53,9 @@ RSpec/Output:
     - 'spec/support/**/*'
     - 'spec/config/**/*'
     - 'spec/fixtures/**/*'
+
+# Template-hook specs cover YARD template files loaded via a wrapper module;
+# no constant can match the template directory path.
+RSpec/SpecFilePathFormat:
+  Exclude:
+    - 'spec/yard/galtzo/templates/**/*'

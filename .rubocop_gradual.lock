@@ -10,7 +10,7 @@
     [84, 23, 74, "Style/ComparableBetween: Prefer `days_ago.between?(DEFAULT_WINDOW_MIN_DAYS, DEFAULT_WINDOW_MAX_DAYS)` over logical comparison.", 2708078393],
     [87, 9, 58, "Lint/ShadowedException: Do not shadow rescued Exceptions.", 3265224340]
   ],
-  "spec/yard/galtzo/integration_spec.rb:3959547910": [
+  "spec/yard/galtzo/integration_spec.rb:3010033582": [
     [7, 16, 18, "RSpec/DescribeClass: The first argument to describe should be the class or module being tested.", 2484136309]
   ]
 }

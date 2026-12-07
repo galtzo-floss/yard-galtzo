@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [0.1.0] - 2026-12-07
+
+- TAG: [v0.1.0][0.1.0t]
+- COVERAGE: 100.00% -- 277/277 lines in 8 files
+- BRANCH COVERAGE: 100.00% -- 102/102 branches in 8 files
+- 40.58% documented
+
+### Added
+
 - Initial bootstrap of `yard-galtzo` as an MIT-licensed YARD plugin (`--plugin galtzo`).
 - Added version-aware gem stats snapshot schema (`Yard::Galtzo::StatsSnapshot`), RubyGems fetcher (`Yard::Galtzo::StatsFetcher`), and `yard-galtzo-stats` CLI.
 - Added shared Galtzo header, compact `flappy-board` stats strip (pinned git build bundled into the gem), and System / Light / Dark YARD theme covering main pages and navigation list iframes.
@@ -76,8 +95,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261206-001 - The modular templating Gemfile now admits `tree_sitter_language_pack` 2.x
   (default requirements `"< 3", ">= 1.16.2"`, was `"~> 1.16", ">= 1.16.2"`), so bundles resolve the TSLP 2.0 alef-generated native binding; TSLP 2.0 requires Ruby >= 3.3, so older Rubies keep resolving 1.x.
 
-### Deprecated
-
 ### Removed
 
 - kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
@@ -119,4 +136,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - kettle-jem-template-20261206-005 - README metadata tables render correctly in Kramdown-based YARD documentation.
 
-### Security
+[Unreleased]: https://github.com/galtzo-floss/yard-galtzo/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/galtzo-floss/yard-galtzo/compare/1d4d9746928ecc1885d32a18520d6340ae8a7d65...v0.1.0
+[0.1.0t]: https://github.com/galtzo-floss/yard-galtzo/releases/tag/v0.1.0
