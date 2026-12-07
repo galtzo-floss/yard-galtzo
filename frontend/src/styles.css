@@ -36,6 +36,7 @@
   --yg-note-border: #cbd5e1;
   --yg-warn-bg: #fff7ed;
   --yg-warn-border: #fdba74;
+  --yg-toc-shadow: -2px 2px 8px rgba(15, 23, 42, 0.1);
 
   /* Syntax highlighting (light) */
   --yg-syn-kw: #9d174d;
@@ -73,6 +74,7 @@
     --yg-note-border: #2b3a4e;
     --yg-warn-bg: #271b10;
     --yg-warn-border: #9a5b13;
+    --yg-toc-shadow: -2px 4px 16px rgba(0, 0, 0, 0.55);
 
     /* Syntax highlighting (dark) */
     --yg-syn-kw: #f472b6;
@@ -111,6 +113,7 @@
   --yg-note-border: #2b3a4e;
   --yg-warn-bg: #271b10;
   --yg-warn-border: #9a5b13;
+  --yg-toc-shadow: -2px 4px 16px rgba(0, 0, 0, 0.55);
 
   --yg-syn-kw: #f472b6;
   --yg-syn-const: #6fe3ff;
@@ -420,6 +423,50 @@ body.yard-galtzo-page {
 #content a:hover,
 #footer a:hover {
   color: var(--yg-link-hover);
+  background: transparent;
+}
+
+/* Table of Contents (#toc on README and file pages) */
+#toc {
+  background: var(--yg-bg-subtle);
+  border: 1px solid var(--yg-border-strong);
+  border-radius: 0.45rem;
+  box-shadow: var(--yg-toc-shadow);
+  color: var(--yg-text);
+}
+
+#toc .title,
+#toc .title strong {
+  color: var(--yg-text);
+}
+
+#toc .title a {
+  color: var(--yg-accent);
+}
+
+#toc ol,
+#toc li {
+  color: var(--yg-text-muted);
+}
+
+#toc a {
+  color: var(--yg-link);
+}
+
+#toc a:hover {
+  color: var(--yg-link-hover);
+  background: var(--yg-accent-soft);
+  border-radius: 0.2rem;
+}
+
+#toc.hidden {
+  background: var(--yg-bg-subtle);
+  border: 1px solid var(--yg-border-strong);
+  box-shadow: none;
+}
+
+#toc.hidden:hover {
+  background: var(--yg-bg-elevated);
 }
 
 #content h1,
@@ -454,8 +501,33 @@ body.yard-galtzo-page {
   font-weight: 600;
 }
 
-#content tr:nth-child(even) td {
+#content tr:nth-child(even) td,
+#filecontents table tr:nth-child(even),
+#filecontents table tr:nth-child(even) td {
   background: var(--yg-bg-subtle);
+}
+
+#filecontents table tr:nth-child(odd),
+#filecontents table tr:nth-child(odd) td {
+  background: var(--yg-bg);
+}
+
+#filecontents table th {
+  background: var(--yg-bg-elevated);
+  color: var(--yg-text);
+}
+
+#filecontents dt {
+  background: var(--yg-bg-elevated);
+  color: var(--yg-text);
+}
+
+#content li.r1 {
+  background: var(--yg-bg-subtle);
+}
+
+#content li.r2 {
+  background: var(--yg-bg);
 }
 
 .box_info dl,
@@ -499,7 +571,8 @@ dl.box a.showAll,
 #content small a.summary_toggle,
 #content a.summary_toggle,
 #content small a.constants_summary_toggle,
-#content a.constants_summary_toggle {
+#content a.constants_summary_toggle,
+#content h2 small a {
   background: var(--yg-bg-elevated);
   border: 1px solid var(--yg-border-strong);
   color: var(--yg-link);
@@ -513,14 +586,18 @@ dl.box a.showAll:hover,
 #content small a.summary_toggle:hover,
 #content a.summary_toggle:hover,
 #content small a.constants_summary_toggle:hover,
-#content a.constants_summary_toggle:hover {
+#content a.constants_summary_toggle:hover,
+#content h2 small a:hover {
   background: var(--yg-accent-soft);
   border-color: var(--yg-accent);
   color: var(--yg-accent);
 }
 
 .note,
-.docstring .note {
+.docstring .note,
+.note.title,
+.note.returns_void,
+.note.title.private {
   background: var(--yg-note-bg);
   border: 1px solid var(--yg-note-border);
   color: var(--yg-text);
@@ -528,7 +605,9 @@ dl.box a.showAll:hover,
 }
 
 .note.todo,
+.note.private,
 .note.deprecated,
+.note.title.deprecated,
 .note.not_defined_here {
   background: var(--yg-warn-bg);
   border-color: var(--yg-warn-border);
@@ -538,10 +617,21 @@ dl.box a.showAll:hover,
 .signature,
 #content h3.signature,
 #method_details .signature,
-.method_details .signature {
+.method_details .signature,
+.tags .overload .overload_item .signature {
   background: var(--yg-bg-subtle);
   border: 1px solid var(--yg-border);
   color: var(--yg-text);
+}
+
+.summary_signature:hover {
+  background: var(--yg-bg-elevated);
+  border-color: var(--yg-accent);
+}
+
+.summary_signature.deprecated {
+  background: var(--yg-warn-bg);
+  border-color: var(--yg-warn-border);
 }
 
 #content h3.signature a,
@@ -573,7 +663,12 @@ pre.code {
 }
 
 #content code,
-#content tt {
+#content tt,
+*:not(pre) > code,
+.docstring p > code,
+.docstring p > tt,
+.tags p > code,
+.tags p > tt {
   background: var(--yg-code-bg);
   border: 1px solid var(--yg-code-border);
   border-radius: 0.25rem;
@@ -581,8 +676,18 @@ pre.code {
   color: var(--yg-text);
 }
 
+.summary_desc .object_link a,
+.docstring .object_link a {
+  background: var(--yg-bg-elevated);
+  color: var(--yg-link);
+  border: 1px solid var(--yg-border);
+}
+
 #content pre,
 #content pre.code,
+.docstring pre.code,
+#filecontents pre.code,
+.tags pre.example,
 .source_code pre {
   background: var(--yg-code-bg);
   border: 1px solid var(--yg-code-border);
