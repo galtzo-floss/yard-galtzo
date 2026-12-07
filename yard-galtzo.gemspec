@@ -21,15 +21,20 @@ Gem::Specification.new do |spec|
   spec.metadata["rubygems_mfa_required"] = "true"
 
   gemspec_root = __dir__
-  enumerate_files = lambda do |root|
-    Dir.glob(File.join(gemspec_root, root, "**", "*"), File::FNM_DOTMATCH).filter_map do |path|
+  relative_package_path = lambda do |path|
+    path.delete_prefix("#{gemspec_root}/")
+  end
+  enumerate_package_glob = lambda do |glob|
+    Dir.glob(glob, File::FNM_DOTMATCH).filter_map do |path|
       next unless File.file?(path) && ![".", ".."].include?(File.basename(path))
 
-      path.delete_prefix("#{gemspec_root}/")
+      relative_package_path.call(path)
     end
   end
-
-  metadata_files = %w[
+  enumerate_package_files = lambda do |root|
+    enumerate_package_glob.call(File.join(gemspec_root, root, "**", "*"))
+  end
+  package_metadata_files = %w[
     CHANGELOG.md
     LICENSE.md
     NOTICE.md
@@ -37,9 +42,9 @@ Gem::Specification.new do |spec|
   ].select { |path| File.exist?(File.join(gemspec_root, path)) }
 
   spec.files = [
-    *metadata_files,
-    *enumerate_files.call("lib"),
-    *enumerate_files.call("exe")
+    *package_metadata_files,
+    *enumerate_package_files.call("lib"),
+    *enumerate_package_files.call("exe")
   ]
 
   spec.bindir = "exe"
