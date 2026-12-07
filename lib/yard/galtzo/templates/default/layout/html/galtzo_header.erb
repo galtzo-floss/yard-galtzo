@@ -1,0 +1,47 @@
+<header class="yard-galtzo-header" role="banner">
+  <div class="yard-galtzo-header-bar">
+    <div class="yard-galtzo-brand-group">
+      <a class="yard-galtzo-wordmark" href="<%= h galtzo_config.home_url %>">
+        <span class="yard-galtzo-wordmark-mark" aria-hidden="true">G</span>
+        <span><%= h galtzo_config.wordmark %></span>
+      </a>
+
+      <nav class="yard-galtzo-nav" aria-label="Galtzo navigation">
+        <% galtzo_config.nav.each do |item| %>
+          <a
+            href="<%= h galtzo_nav_href(item[:href]) %>"
+            class="<%= item[:active] ? 'is-active' : '' %>"
+            <%= 'aria-current="page"' if item[:active] %>
+          ><%= h item[:label] %></a>
+        <% end %>
+      </nav>
+    </div>
+
+    <div class="yard-galtzo-theme-switch" role="group" aria-label="Color theme">
+      <button type="button" class="yard-galtzo-theme-btn is-active" data-galtzo-theme-choice="system" aria-pressed="true">System</button>
+      <button type="button" class="yard-galtzo-theme-btn" data-galtzo-theme-choice="light" aria-pressed="false">Light</button>
+      <button type="button" class="yard-galtzo-theme-btn" data-galtzo-theme-choice="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <% rows = galtzo_board_rows %>
+  <% unless rows.empty? %>
+    <% first_row = rows.first %>
+    <div class="yard-galtzo-board-slot">
+      <div id="yard-galtzo-board" aria-label="<%= h galtzo_snapshot.board_label %>">
+        <div class="yard-galtzo-board-fallback">
+          <% if first_row["href"] %>
+            <a href="<%= h first_row["href"] %>">
+              <span class="yard-galtzo-board-fallback-label"><%= h first_row["label"] %></span>
+              <span class="yard-galtzo-board-fallback-value"><%= h first_row["value"] %></span>
+            </a>
+          <% else %>
+            <span class="yard-galtzo-board-fallback-label"><%= h first_row["label"] %></span>
+            <span class="yard-galtzo-board-fallback-value"><%= h first_row["value"] %></span>
+          <% end %>
+        </div>
+      </div>
+      <script type="application/json" id="yard-galtzo-board-data"><%= galtzo_board_payload_json %></script>
+    </div>
+  <% end %>
+</header>

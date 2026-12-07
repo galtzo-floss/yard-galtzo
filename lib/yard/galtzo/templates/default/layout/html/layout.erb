@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%= erb(:headers) %>
+  </head>
+  <body class="yard-galtzo-page">
+    <div id="main_progress" aria-hidden="true"></div>
+
+    <%= erb(:galtzo_header) %>
+
+    <div class="yard-galtzo-workspace">
+      <div class="nav_wrap">
+        <iframe id="nav" title="Documentation navigation" src="<%= @nav_url %>?1"></iframe>
+        <div id="resizer"></div>
+      </div>
+
+      <div id="main" tabindex="-1">
+        <div id="header">
+          <%= erb(:breadcrumb) %>
+          <%= erb(:search) %>
+          <div class="clear"></div>
+        </div>
+
+        <div id="content"><%= yieldall %></div>
+
+        <%= erb(:footer) %>
+      </div>
+    </div>
+  </body>
+</html>
