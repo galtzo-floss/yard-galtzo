@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
 
 - Initial bootstrap of `yard-galtzo` as an MIT-licensed YARD plugin (`--plugin galtzo`).
 - Added version-aware gem stats snapshot schema (`Yard::Galtzo::StatsSnapshot`), RubyGems fetcher (`Yard::Galtzo::StatsFetcher`), and `yard-galtzo-stats` CLI.
