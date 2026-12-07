@@ -85,9 +85,7 @@ yard doc --plugin galtzo
 1. Add `yard-galtzo` to your documentation gemfile (e.g. `gemfiles/modular/documentation.gemfile`):
 
    ```ruby
-   gem "yard-galtzo", github: "galtzo-floss/yard-galtzo", require: false
-   # Once published to RubyGems:
-   # gem "yard-galtzo", "~> 0.1", require: false
+   gem "yard-galtzo", "~> 0.1", ">= 0.1.0", require: false
    ```
 
 2. Add `--plugin galtzo` to `.yardopts` alongside existing plugins:
