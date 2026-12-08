@@ -24,6 +24,7 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+- Bundled flappy-board updated to 0.3.1: cells flip like a physical split-flap (old top falls first, old bottom holds until the new one lands)
 - Stats board rows use short labels (`VERSION`, `DOCS`, `LATEST`, `RELEASE`, `DLS`, `30D DLS`, `RUBY`, `SINCE`, `RELEASES`, `DOC COV`) so a row fits on a phone
 - Download and release counts reach the board as numbers, so it can shorten them (`12.3K`) on narrow screens
 - Stats board no longer shows pause and next buttons
