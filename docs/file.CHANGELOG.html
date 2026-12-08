@@ -70,7 +70,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 and <a href="https://tom.preston-werner.com/2022/05/23/major-version-numbers-are-not-sacred.html">yes</a>, platform and engine support are part of the <a href="https://github.com/semver/semver/issues/716#issuecomment-869336139">public API</a>.<br>
 Please file a bug if you notice a violation of semantic versioning.</p>
 
-<h2 id="unreleased"><a href="https://github.com/galtzo-floss/yard-galtzo/compare/v0.1.0...HEAD">Unreleased</a></h2>
+<h2 id="unreleased"><a href="https://github.com/galtzo-floss/yard-galtzo/compare/v0.1.1...HEAD">Unreleased</a></h2>
 
 <h3 id="added">Added</h3>
 
@@ -84,6 +84,38 @@ Please file a bug if you notice a violation of semantic versioning.</p>
 
 <h3 id="security">Security</h3>
 
+<h2 id="011---2026-12-08">
+<a href="https://github.com/galtzo-floss/yard-galtzo/compare/v0.1.0...v0.1.1">0.1.1</a> - 2026-12-08</h2>
+
+<ul>
+  <li>TAG: <a href="https://github.com/galtzo-floss/yard-galtzo/releases/tag/v0.1.1">v0.1.1</a>
+</li>
+  <li>COVERAGE: 100.00% – 263/263 lines in 8 files</li>
+  <li>BRANCH COVERAGE: 100.00% – 96/96 branches in 8 files</li>
+  <li>41.43% documented</li>
+</ul>
+
+<h3 id="added-1">Added</h3>
+
+<ul>
+  <li>Menu button that collapses the header navigation and theme control on screens 768px wide or less (no-JS pages keep the expanded menu)</li>
+</ul>
+
+<h3 id="changed-1">Changed</h3>
+
+<ul>
+  <li>Bundled flappy-board updated to 0.3.1: cells flip like a physical split-flap (old top falls first, old bottom holds until the new one lands)</li>
+  <li>Stats board rows use short labels (<code>VERSION</code>, <code>DOCS</code>, <code>LATEST</code>, <code>RELEASE</code>, <code>DLS</code>, <code>30D DLS</code>, <code>RUBY</code>, <code>SINCE</code>, <code>RELEASES</code>, <code>DOC COV</code>) so a row fits on a phone</li>
+  <li>Download and release counts reach the board as numbers, so it can shorten them (<code>12.3K</code>) on narrow screens</li>
+  <li>Stats board no longer shows pause and next buttons</li>
+</ul>
+
+<h3 id="fixed-1">Fixed</h3>
+
+<ul>
+  <li>Header and stats board no longer overflow on mobile</li>
+</ul>
+
 <h2 id="010---2026-12-07">
 <a href="https://github.com/galtzo-floss/yard-galtzo/compare/1d4d9746928ecc1885d32a18520d6340ae8a7d65...v0.1.0">0.1.0</a> - 2026-12-07</h2>
 
@@ -95,7 +127,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>40.58% documented</li>
 </ul>
 
-<h3 id="added-1">Added</h3>
+<h3 id="added-2">Added</h3>
 
 <ul>
   <li>Initial bootstrap of <code>yard-galtzo</code> as an MIT-licensed YARD plugin (<code>--plugin galtzo</code>).</li>
@@ -119,7 +151,7 @@ engine support needs.</li>
   <li>kettle-jem-template-20261206-002 - New optional <code>templates.include</code> / <code>templates.exclude</code> config keys layer durable per-project deviations over the template profile’s default entries; both are re-applied on every templating run. Typical use: monorepos that lint at the root can exclude member RuboCop configs (<code>exclude: [.rubocop, .rubocop.yml, .rubocop_rspec.yml]</code>) without the profile sync restoring them.</li>
 </ul>
 
-<h3 id="changed-1">Changed</h3>
+<h3 id="changed-2">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 166 project files since the last release:
@@ -168,7 +200,7 @@ and badges; <code>SECURITY.md</code> now directs vulnerability reports to GitHub
 Vulnerability Reporting.</li>
 </ul>
 
-<h3 id="fixed-1">Fixed</h3>
+<h3 id="fixed-2">Fixed</h3>
 
 <ul>
   <li>kettle-jem-template-20260720-003 - StructuredMerge Git diff driver config now<br>

@@ -84,13 +84,13 @@
   <li>
 <strong>Zero-Node runtime</strong>: Pre-built CSS (<code>css/yard_galtzo.css</code>) and JS (<code>js/yard_galtzo.js</code>) are packaged inside the RubyGem so consumers generate docs offline without Node.js, npm credentials, or a Svelte toolchain.</li>
   <li>
-<strong>Shared Galtzo header</strong>: Wordmark, configurable navigation with active state, visible <code>System / Light / Dark</code> theme control, and a compact split-flap stats slot below navigation.</li>
+<strong>Shared Galtzo header</strong>: Wordmark, configurable navigation with active state, visible <code>System / Light / Dark</code> theme control, and a one-row split-flap stats slot below navigation. On narrow screens the navigation and theme control collapse behind a menu button.</li>
   <li>
 <strong>Full light/dark YARD theming</strong>: System preference applies before scripts run and responds to OS changes; explicit overrides persist per origin and stay synchronized across the main document and same-origin class/method/file navigation iframe.</li>
   <li>
 <strong>No-JS baseline</strong>: Ordinary links, system colors, and the first stats row render statically in HTML.</li>
   <li>
-<strong>Version-aware stats snapshots</strong>: Offline-first <code>.yard-galtzo-stats.json</code> input distinguishing documented version vs. latest stable release, clearly labeled download counts and snapshot date, and graceful omission of missing metrics.</li>
+<strong>Version-aware stats snapshots</strong>: Offline-first <code>.yard-galtzo-stats.json</code> input distinguishing documented version vs. latest stable release, short labels that fit one row on a phone, download counts the board shortens (<code>12.3K</code>) when space runs out, the snapshot date in the board’s accessible name, and graceful omission of missing metrics.</li>
 </ul>
 
 <p>Supports YARD <code>&gt;= 0.9.34, &lt; 1.0</code>.</p>
@@ -150,9 +150,7 @@ nav:
   <li>
     <p>Add <code>yard-galtzo</code> to your documentation gemfile (e.g. <code>gemfiles/modular/documentation.gemfile</code>):</p>
 
-    <pre class="code language-ruby"><code class="language-ruby">gem &quot;yard-galtzo&quot;, github: &quot;galtzo-floss/yard-galtzo&quot;, require: false
-# Once published to RubyGems:
-# gem &quot;yard-galtzo&quot;, &quot;~&gt; 0.1&quot;, require: false
+    <pre class="code language-ruby"><code class="language-ruby">gem &quot;yard-galtzo&quot;, &quot;~&gt; 0.1&quot;, &quot;&gt;= 0.1.0&quot;, require: false
 </code></pre>
   </li>
   <li>
@@ -283,7 +281,7 @@ appreciate it if you suggest to your company to become a galtzo-floss sponsor.</
     <tr>
       <td>Source</td>
       <td>
-<a href="https://gitlab.com/galtzo-floss/yard-galtzo"><img src="https://img.shields.io/badge/GitLab-FBA326?style=for-the-badge&amp;logo=Gitlab&amp;logoColor=orange" alt="Source on GitLab.com"></a> <a href="https://codeberg.org/galtzo-floss/yard-galtzo"><img src="https://img.shields.io/badge/CodeBerg-4893CC?style=for-the-badge&amp;logo=CodeBerg&amp;logoColor=blue" alt="Source on CodeBerg.org"></a> <a href="https://github.com/galtzo-floss/yard-galtzo"><img src="https://img.shields.io/badge/GitHub-238636?style=for-the-badge&amp;logo=GitHub&amp;logoColor=green" alt="Source on GitHub.com"></a> <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><img src="https://img.shields.io/badge/KLOC-0.277-FFDD67.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=blue" alt="The best SHA: dQw4w9WgXcQ!"></a>
+<a href="https://gitlab.com/galtzo-floss/yard-galtzo"><img src="https://img.shields.io/badge/GitLab-FBA326?style=for-the-badge&amp;logo=Gitlab&amp;logoColor=orange" alt="Source on GitLab.com"></a> <a href="https://codeberg.org/galtzo-floss/yard-galtzo"><img src="https://img.shields.io/badge/CodeBerg-4893CC?style=for-the-badge&amp;logo=CodeBerg&amp;logoColor=blue" alt="Source on CodeBerg.org"></a> <a href="https://github.com/galtzo-floss/yard-galtzo"><img src="https://img.shields.io/badge/GitHub-238636?style=for-the-badge&amp;logo=GitHub&amp;logoColor=green" alt="Source on GitHub.com"></a> <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><img src="https://img.shields.io/badge/KLOC-0.263-FFDD67.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=blue" alt="The best SHA: dQw4w9WgXcQ!"></a>
 </td>
     </tr>
     <tr>

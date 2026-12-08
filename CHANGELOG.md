@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [0.1.1] - 2026-12-08
+
+- TAG: [v0.1.1][0.1.1t]
+- COVERAGE: 100.00% -- 263/263 lines in 8 files
+- BRANCH COVERAGE: 100.00% -- 96/96 branches in 8 files
+- 41.43% documented
+
+### Added
+
 - Menu button that collapses the header navigation and theme control on screens 768px wide or less (no-JS pages keep the expanded menu)
 
 ### Changed
@@ -29,15 +48,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - Download and release counts reach the board as numbers, so it can shorten them (`12.3K`) on narrow screens
 - Stats board no longer shows pause and next buttons
 
-### Deprecated
-
-### Removed
-
 ### Fixed
 
 - Header and stats board no longer overflow on mobile
-
-### Security
 
 ## [0.1.0] - 2026-12-07
 
@@ -145,6 +158,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - kettle-jem-template-20261206-005 - README metadata tables render correctly in Kramdown-based YARD documentation.
 
-[Unreleased]: https://github.com/galtzo-floss/yard-galtzo/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/galtzo-floss/yard-galtzo/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/galtzo-floss/yard-galtzo/compare/v0.1.0...v0.1.1
+[0.1.1t]: https://github.com/galtzo-floss/yard-galtzo/releases/tag/v0.1.1
 [0.1.0]: https://github.com/galtzo-floss/yard-galtzo/compare/1d4d9746928ecc1885d32a18520d6340ae8a7d65...v0.1.0
 [0.1.0t]: https://github.com/galtzo-floss/yard-galtzo/releases/tag/v0.1.0
