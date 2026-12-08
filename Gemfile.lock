@@ -10,7 +10,7 @@ GIT
 PATH
   remote: .
   specs:
-    yard-galtzo (0.1.0)
+    yard-galtzo (0.1.1)
       version_gem (~> 1.1, >= 1.1.17)
       yard (>= 0.9.34, < 1.0)
 
@@ -316,7 +316,7 @@ GEM
       ruby-merge (= 8.0.0)
       tree_haver (= 8.0.0)
       version_gem (~> 1.1, >= 1.1.17)
-    psych (5.5.1)
+    psych (5.5.2)
       date
       stringio
     psych-merge (8.0.0)
@@ -763,7 +763,7 @@ CHECKSUMS
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
   prism (1.9.0) sha256=7b530c6a9f92c24300014919c9dcbc055bf4cdf51ec30aed099b06cd6674ef85
   prism-merge (8.0.0) sha256=3a7b33033adc9abd3c8f272deb9af606f411f1aef9b846bb650b8654d447857a
-  psych (5.5.1) sha256=11346963ea1b7c8d394b56fcbed087940589fe8d4cd4b99881c66532883577f3
+  psych (5.5.2) sha256=9d6a247a4e709011ad065b91116478c658b552c0211348b1d5f35cf9098580ec
   psych-merge (8.0.0) sha256=627ad88fa624cf337c6f29b3b73a063ff240453d2ef33d9f016666f21d587e02
   public_suffix (7.1.0) sha256=065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
@@ -856,7 +856,7 @@ CHECKSUMS
   yaml-merge (8.0.0) sha256=2d9d66724d60cd3c9500c2703950755f3bd521a6d0e758e888c0064983480d1a
   yard (0.9.46) sha256=9b1ee37b5da942811dc584d8bb2dfd0efca0a72c44be30bf8282c34955902855
   yard-fence (0.9.13) sha256=24cfeaaa5e0e2f39c2dff1b1d9c0e3f8042e88621309b730884025587be1cda1
-  yard-galtzo (0.1.0)
+  yard-galtzo (0.1.1)
   yard-junk (0.1.0) sha256=e85fe2ec1afa47313decd333447b53458cb1ed49b510b70015fdc3041a94bcdd
   yard-lint (1.15.0) sha256=e96da1b8cd052c5af09616db7729c7e9aa651a984c63ea322f55c9e422e52480
   yard-relative_markdown_links (0.6.0) sha256=3e5ffa85cbad9bac70bee5421774b190fb25d3bdf489323a5b3534f647d1a70e
