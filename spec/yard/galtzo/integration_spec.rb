@@ -100,10 +100,10 @@ RSpec.describe "YARD integration" do
       expect(index_html).to include("css/yard_galtzo.css")
       expect(index_html).to include("js/yard_galtzo.js")
       expect(index_html).to include("yard-galtzo-board-fallback")
-      expect(index_html).to include("DOCS VERSION")
+      expect(index_html).to include(">DOCS<")
       expect(index_html).to include("v0.1.0")
-      expect(index_html).to include("LATEST STABLE")
-      expect(index_html).to include("42,000")
+      expect(index_html).to include("\"LATEST\"")
+      expect(index_html).to include("\"value\":42000")
 
       worker_path = File.join(out_dir, "DemoGem/Nested/Worker.html")
       if !File.file?(worker_path) && RUBY_ENGINE == "truffleruby"

@@ -19,10 +19,10 @@
 A public MIT-licensed YARD plugin that applies the shared Galtzo header, compact [`flappy-board`](https://github.com/galtzo-floss/flappy-board) gem statistics strip, and System / Light / Dark theming across generated YARD documentation and navigation frames.
 
 - **Zero-Node runtime**: Pre-built CSS (`css/yard_galtzo.css`) and JS (`js/yard_galtzo.js`) are packaged inside the RubyGem so consumers generate docs offline without Node.js, npm credentials, or a Svelte toolchain.
-- **Shared Galtzo header**: Wordmark, configurable navigation with active state, visible `System / Light / Dark` theme control, and a compact split-flap stats slot below navigation.
+- **Shared Galtzo header**: Wordmark, configurable navigation with active state, visible `System / Light / Dark` theme control, and a one-row split-flap stats slot below navigation. On narrow screens the navigation and theme control collapse behind a menu button.
 - **Full light/dark YARD theming**: System preference applies before scripts run and responds to OS changes; explicit overrides persist per origin and stay synchronized across the main document and same-origin class/method/file navigation iframe.
 - **No-JS baseline**: Ordinary links, system colors, and the first stats row render statically in HTML.
-- **Version-aware stats snapshots**: Offline-first `.yard-galtzo-stats.json` input distinguishing documented version vs. latest stable release, clearly labeled download counts and snapshot date, and graceful omission of missing metrics.
+- **Version-aware stats snapshots**: Offline-first `.yard-galtzo-stats.json` input distinguishing documented version vs. latest stable release, short labels that fit one row on a phone, download counts the board shortens (`12.3K`) when space runs out, the snapshot date in the board's accessible name, and graceful omission of missing metrics.
 
 Supports YARD `>= 0.9.34, < 1.0`.
 

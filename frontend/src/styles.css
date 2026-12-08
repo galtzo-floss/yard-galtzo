@@ -144,21 +144,49 @@
 
 .yard-galtzo-header-bar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0.65rem 1rem;
   padding: 0.6rem 1rem;
 }
 
-.yard-galtzo-brand-group {
+.yard-galtzo-menu {
   display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
   min-width: 0;
 }
 
+.yard-galtzo-menu-toggle {
+  display: none;
+  appearance: none;
+  margin-left: auto;
+  padding: 0.35rem;
+  border: 1px solid var(--yg-border-strong);
+  border-radius: 0.4rem;
+  background: var(--yg-bg-subtle);
+  color: var(--yg-text);
+  line-height: 0;
+  cursor: pointer;
+}
+
+.yard-galtzo-menu-toggle:hover {
+  background: var(--yg-bg-hover);
+}
+
+.yard-galtzo-icon-close,
+.yard-galtzo-menu-toggle[aria-expanded="true"] .yard-galtzo-icon-open {
+  display: none;
+}
+
+.yard-galtzo-menu-toggle[aria-expanded="true"] .yard-galtzo-icon-close {
+  display: inline;
+}
+
 .yard-galtzo-wordmark {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -953,7 +981,46 @@ body.yard-galtzo-list #full_list small.search_info {
   }
 
   .yard-galtzo-header-bar {
+    flex-wrap: wrap;
     padding: 0.55rem 0.75rem;
+  }
+
+  /* Collapse behind the menu button once the script has wired it up.
+     Without JavaScript the menu stays visible and wraps. */
+  .yard-galtzo-header.has-menu-toggle .yard-galtzo-menu-toggle {
+    display: inline-flex;
+  }
+
+  .yard-galtzo-header.has-menu-toggle .yard-galtzo-menu {
+    display: none;
+  }
+
+  .yard-galtzo-menu {
+    flex-basis: 100%;
+  }
+  .yard-galtzo-header.has-menu-toggle .yard-galtzo-menu {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .yard-galtzo-header.has-menu-toggle.is-menu-open .yard-galtzo-menu {
+    display: flex;
+    padding: 0.25rem 0 0.5rem;
+    border-top: 1px solid var(--yg-border);
+  }
+
+  .yard-galtzo-header.has-menu-toggle .yard-galtzo-menu .yard-galtzo-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .yard-galtzo-header.has-menu-toggle .yard-galtzo-menu .yard-galtzo-nav a {
+    padding: 0.6rem 0.65rem;
+    font-size: 1rem;
+  }
+
+  .yard-galtzo-theme-switch {
+    align-self: flex-start;
   }
 
   .yard-galtzo-board-slot {

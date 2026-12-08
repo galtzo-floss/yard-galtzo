@@ -84,53 +84,27 @@ module Yard
       end
 
       # Returns rows formatted for flappy-board: [{ label:, value:, href: }]
+      #
+      # Labels and values stay short so a row fits one line on a phone.
+      # Counts are Integers, so the board can shorten them (12.3K) when narrow.
       def to_board_rows
         rows = []
         href = rubygems_url
 
-        if documented_version && latest_stable_version
-          if version_matches_latest?
-            rows << build_row("VERSION", "v#{documented_version} (latest)", href)
-          else
-            rows << build_row("DOCS VERSION", "v#{documented_version}", href)
-            latest_val = latest_stable_release_date ? "v#{latest_stable_version} (#{latest_stable_release_date})" : "v#{latest_stable_version}"
-            rows << build_row("LATEST STABLE", latest_val, href)
-          end
-        elsif documented_version
-          rows << build_row("DOCS VERSION", "v#{documented_version}", href)
-        elsif latest_stable_version
-          latest_val = latest_stable_release_date ? "v#{latest_stable_version} (#{latest_stable_release_date})" : "v#{latest_stable_version}"
-          rows << build_row("LATEST STABLE", latest_val, href)
+        if version_matches_latest?
+          rows << build_row("VERSION", "v#{documented_version}", href)
+        else
+          rows << build_row("DOCS", "v#{documented_version}", href) if documented_version
+          rows << build_row("LATEST", "v#{latest_stable_version}", href) if latest_stable_version
         end
 
-        if latest_stable_release_date && (documented_version.nil? || version_matches_latest?)
-          rows << build_row("RELEASED", latest_stable_release_date, href)
-        end
-
-        if lifetime_downloads
-          label = snapshot_date ? "DOWNLOADS (#{snapshot_date})" : "LIFETIME DOWNLOADS"
-          rows << build_row(label, format_number(lifetime_downloads), href)
-        end
-
-        if downloads_30d
-          rows << build_row("30D DOWNLOADS", format_number(downloads_30d), href)
-        end
-
-        if min_ruby_version
-          rows << build_row("MIN RUBY", min_ruby_version, href)
-        end
-
-        if first_release_date
-          rows << build_row("FIRST RELEASE", first_release_date, href)
-        end
-
-        if release_count
-          rows << build_row("RELEASES", format_number(release_count), href)
-        end
-
-        if yard_coverage
-          rows << build_row("YARD COVERAGE", format("%.1f%%", yard_coverage), href)
-        end
+        rows << build_row("RELEASE", latest_stable_release_date, href) if latest_stable_release_date
+        rows << build_row("DLS", lifetime_downloads, href) if lifetime_downloads
+        rows << build_row("30D DLS", downloads_30d, href) if downloads_30d
+        rows << build_row("RUBY", min_ruby_version, href) if min_ruby_version
+        rows << build_row("SINCE", first_release_date, href) if first_release_date
+        rows << build_row("RELEASES", release_count, href) if release_count
+        rows << build_row("DOC COV", format("%.1f%%", yard_coverage), href) if yard_coverage
 
         rows
       end
@@ -213,10 +187,6 @@ module Yard
         Date.iso8601(str[0, 10]).iso8601
       rescue Date::Error
         nil
-      end
-
-      def format_number(number)
-        number.to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse
       end
     end
   end

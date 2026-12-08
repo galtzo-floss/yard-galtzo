@@ -143,7 +143,7 @@ function initFlappyBoard(): void {
     props: {
       rows,
       variant: "compact",
-      controls: rows.length > 1,
+      controls: false,
       interval: typeof payload.interval === "number" ? payload.interval : 5000,
       paused: prefersReducedMotion,
       label: payload.label || "Gem statistics",
@@ -152,7 +152,40 @@ function initFlappyBoard(): void {
   });
 }
 
+// Narrow screens collapse the nav and theme switch behind a menu button.
+// CSS only collapses once this has run, so the menu stays usable without JS.
+function initMenu(): void {
+  const header = document.querySelector<HTMLElement>(".yard-galtzo-header");
+  const toggle = header?.querySelector<HTMLButtonElement>(".yard-galtzo-menu-toggle");
+  const menu = header?.querySelector<HTMLElement>(".yard-galtzo-menu");
+  if (!header || !toggle || !menu) return;
+
+  const setOpen = (open: boolean) => {
+    header.classList.toggle("is-menu-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
+  };
+
+  toggle.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  header.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("is-menu-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  menu.addEventListener("click", (event) => {
+    if ((event.target as Element | null)?.closest("a")) setOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!header.contains(event.target as Node)) setOpen(false);
+  });
+  header.classList.add("has-menu-toggle");
+}
+
 function boot(): void {
+  initMenu();
   initThemeController();
   initFlappyBoard();
 }

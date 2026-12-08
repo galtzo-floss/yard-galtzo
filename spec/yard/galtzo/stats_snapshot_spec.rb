@@ -4,7 +4,7 @@ require "tempfile"
 
 RSpec.describe Yard::Galtzo::StatsSnapshot do
   describe "#to_board_rows" do
-    it "renders matching documented and latest versions with dated download labels" do
+    it "renders matching documented and latest versions with short labels and numeric counts" do
       snapshot = described_class.new(
         gem_name: "yard-timekeeper",
         documented_version: "0.2.1",
@@ -18,11 +18,11 @@ RSpec.describe Yard::Galtzo::StatsSnapshot do
 
       rows = snapshot.to_board_rows
       expect(rows).to eq([
-        {"label" => "VERSION", "value" => "v0.2.1 (latest)", "href" => "https://rubygems.org/gems/yard-timekeeper"},
-        {"label" => "RELEASED", "value" => "2026-11-20", "href" => "https://rubygems.org/gems/yard-timekeeper"},
-        {"label" => "DOWNLOADS (2026-12-06)", "value" => "12,345", "href" => "https://rubygems.org/gems/yard-timekeeper"},
-        {"label" => "30D DOWNLOADS", "value" => "1,234", "href" => "https://rubygems.org/gems/yard-timekeeper"},
-        {"label" => "MIN RUBY", "value" => ">= 3.2.0", "href" => "https://rubygems.org/gems/yard-timekeeper"}
+        {"label" => "VERSION", "value" => "v0.2.1", "href" => "https://rubygems.org/gems/yard-timekeeper"},
+        {"label" => "RELEASE", "value" => "2026-11-20", "href" => "https://rubygems.org/gems/yard-timekeeper"},
+        {"label" => "DLS", "value" => 12_345, "href" => "https://rubygems.org/gems/yard-timekeeper"},
+        {"label" => "30D DLS", "value" => 1_234, "href" => "https://rubygems.org/gems/yard-timekeeper"},
+        {"label" => "RUBY", "value" => ">= 3.2.0", "href" => "https://rubygems.org/gems/yard-timekeeper"}
       ])
     end
 
@@ -37,8 +37,9 @@ RSpec.describe Yard::Galtzo::StatsSnapshot do
 
       rows = snapshot.to_board_rows
       expect(rows.map { |r| [r["label"], r["value"]] }).to eq([
-        ["DOCS VERSION", "v0.1.0"],
-        ["LATEST STABLE", "v0.2.1 (2026-11-20)"]
+        ["DOCS", "v0.1.0"],
+        ["LATEST", "v0.2.1"],
+        ["RELEASE", "2026-11-20"]
       ])
     end
 
@@ -50,7 +51,7 @@ RSpec.describe Yard::Galtzo::StatsSnapshot do
         lifetime_downloads: nil
       )
 
-      expect(snapshot.to_board_rows.map { |r| r["label"] }).to eq(["DOCS VERSION"])
+      expect(snapshot.to_board_rows.map { |r| r["label"] }).to eq(["DOCS"])
     end
 
     it "returns an empty array for missing or invalid files without raising" do
@@ -70,12 +71,12 @@ RSpec.describe Yard::Galtzo::StatsSnapshot do
         latest_stable_release_date: "2026-11-20"
       )
       rows = with_date.to_board_rows
-      expect(rows.map { |r| r["label"] }).to eq(["LATEST STABLE", "RELEASED"])
-      expect(rows[0]["value"]).to eq("v0.2.0 (2026-11-20)")
+      expect(rows.map { |r| r["label"] }).to eq(["LATEST", "RELEASE"])
+      expect(rows[0]["value"]).to eq("v0.2.0")
 
       without_date = described_class.new(latest_stable_version: "0.2.0")
       rows = without_date.to_board_rows
-      expect(rows).to eq([{"label" => "LATEST STABLE", "value" => "v0.2.0"}])
+      expect(rows).to eq([{"label" => "LATEST", "value" => "v0.2.0"}])
     end
 
     it "shows both versions without a release date when documented lags latest" do
@@ -83,16 +84,16 @@ RSpec.describe Yard::Galtzo::StatsSnapshot do
 
       rows = snap.to_board_rows
       expect(rows.map { |r| [r["label"], r["value"]] }).to eq([
-        ["DOCS VERSION", "v0.1.0"],
-        ["LATEST STABLE", "v0.2.0"]
+        ["DOCS", "v0.1.0"],
+        ["LATEST", "v0.2.0"]
       ])
     end
 
-    it "labels lifetime downloads without a snapshot date" do
+    it "passes lifetime downloads as a number" do
       snap = described_class.new(lifetime_downloads: 12_345)
 
       rows = snap.to_board_rows
-      expect(rows).to eq([{"label" => "LIFETIME DOWNLOADS", "value" => "12,345"}])
+      expect(rows).to eq([{"label" => "DLS", "value" => 12_345}])
     end
 
     it "renders first release, release count, and yard coverage rows" do
@@ -104,9 +105,9 @@ RSpec.describe Yard::Galtzo::StatsSnapshot do
 
       rows = snap.to_board_rows
       expect(rows.map { |r| [r["label"], r["value"]] }).to eq([
-        ["FIRST RELEASE", "2020-01-01"],
-        ["RELEASES", "42"],
-        ["YARD COVERAGE", "95.0%"]
+        ["SINCE", "2020-01-01"],
+        ["RELEASES", 42],
+        ["DOC COV", "95.0%"]
       ])
     end
   end

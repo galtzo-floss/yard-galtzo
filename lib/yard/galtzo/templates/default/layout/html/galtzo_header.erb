@@ -1,11 +1,15 @@
 <header class="yard-galtzo-header" role="banner">
   <div class="yard-galtzo-header-bar">
-    <div class="yard-galtzo-brand-group">
-      <a class="yard-galtzo-wordmark" href="<%= h galtzo_config.home_url %>">
-        <span class="yard-galtzo-wordmark-mark" aria-hidden="true">G</span>
-        <span><%= h galtzo_config.wordmark %></span>
-      </a>
+    <a class="yard-galtzo-wordmark" href="<%= h galtzo_config.home_url %>">
+      <span class="yard-galtzo-wordmark-mark" aria-hidden="true">G</span>
+      <span><%= h galtzo_config.wordmark %></span>
+    </a>
 
+    <button type="button" class="yard-galtzo-menu-toggle" aria-expanded="false" aria-controls="yard-galtzo-menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="yard-galtzo-icon-open" d="M4 7h16M4 12h16M4 17h16"/><path class="yard-galtzo-icon-close" d="M6 6l12 12M18 6L6 18"/></g></svg>
+    </button>
+
+    <div class="yard-galtzo-menu" id="yard-galtzo-menu">
       <nav class="yard-galtzo-nav" aria-label="Galtzo navigation">
         <% galtzo_config.nav.each do |item| %>
           <a
@@ -15,12 +19,12 @@
           ><%= h item[:label] %></a>
         <% end %>
       </nav>
-    </div>
 
-    <div class="yard-galtzo-theme-switch" role="group" aria-label="Color theme">
-      <button type="button" class="yard-galtzo-theme-btn is-active" data-galtzo-theme-choice="system" aria-pressed="true">System</button>
-      <button type="button" class="yard-galtzo-theme-btn" data-galtzo-theme-choice="light" aria-pressed="false">Light</button>
-      <button type="button" class="yard-galtzo-theme-btn" data-galtzo-theme-choice="dark" aria-pressed="false">Dark</button>
+      <div class="yard-galtzo-theme-switch" role="group" aria-label="Color theme">
+        <button type="button" class="yard-galtzo-theme-btn is-active" data-galtzo-theme-choice="system" aria-pressed="true">System</button>
+        <button type="button" class="yard-galtzo-theme-btn" data-galtzo-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" class="yard-galtzo-theme-btn" data-galtzo-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
     </div>
   </div>
 
@@ -33,11 +37,11 @@
           <% if first_row["href"] %>
             <a href="<%= h first_row["href"] %>">
               <span class="yard-galtzo-board-fallback-label"><%= h first_row["label"] %></span>
-              <span class="yard-galtzo-board-fallback-value"><%= h first_row["value"] %></span>
+              <span class="yard-galtzo-board-fallback-value"><%= h galtzo_board_value(first_row["value"]) %></span>
             </a>
           <% else %>
             <span class="yard-galtzo-board-fallback-label"><%= h first_row["label"] %></span>
-            <span class="yard-galtzo-board-fallback-value"><%= h first_row["value"] %></span>
+            <span class="yard-galtzo-board-fallback-value"><%= h galtzo_board_value(first_row["value"]) %></span>
           <% end %>
         </div>
       </div>
