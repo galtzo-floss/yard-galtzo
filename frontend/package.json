@@ -9,7 +9,7 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "flappy-board": "^0.2.0",
+    "flappy-board": "^0.3.1",
     "svelte": "^5.0.0"
   },
   "devDependencies": {
