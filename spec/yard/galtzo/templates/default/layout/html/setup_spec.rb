@@ -74,6 +74,14 @@ RSpec.describe(LAYOUT_TEMPLATE_WRAPPER) do
     end
   end
 
+  describe "#galtzo_board_value" do
+    it "groups digits in counts and leaves strings alone" do
+      expect(template.send(:galtzo_board_value, 1_234_567)).to eq("1,234,567")
+      expect(template.send(:galtzo_board_value, 42)).to eq("42")
+      expect(template.send(:galtzo_board_value, "v1.0.0")).to eq("v1.0.0")
+    end
+  end
+
   describe "#galtzo_nav_href" do
     it "returns absolute and anchor hrefs unchanged" do
       expect(template.send(:galtzo_nav_href, "https://example.com")).to eq("https://example.com")

@@ -33,6 +33,14 @@ def galtzo_board_payload_json
   JSON.generate(payload).gsub("</", '<\/')
 end
 
+# Counts reach the board as Integers so it can shorten them; the static
+# fallback shows them with digit grouping instead.
+def galtzo_board_value(value)
+  return value unless value.is_a?(Integer)
+
+  value.to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse
+end
+
 def galtzo_nav_href(href)
   return href if href.start_with?("http://", "https://", "mailto:", "#", "/")
 

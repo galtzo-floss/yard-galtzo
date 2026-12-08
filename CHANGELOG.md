@@ -20,13 +20,21 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- Menu button that collapses the header navigation and theme control on screens 768px wide or less (no-JS pages keep the expanded menu)
+
 ### Changed
+
+- Stats board rows use short labels (`VERSION`, `DOCS`, `LATEST`, `RELEASE`, `DLS`, `30D DLS`, `RUBY`, `SINCE`, `RELEASES`, `DOC COV`) so a row fits on a phone
+- Download and release counts reach the board as numbers, so it can shorten them (`12.3K`) on narrow screens
+- Stats board no longer shows pause and next buttons
 
 ### Deprecated
 
 ### Removed
 
 ### Fixed
+
+- Header and stats board no longer overflow on mobile
 
 ### Security
 
