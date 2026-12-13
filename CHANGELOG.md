@@ -22,9 +22,11 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 23 project files since the last release:
-  - dependencies (22)
-  - other (1)
+- [kc] kettle-jem/template: updated 49 project files since the last release:
+  - dependencies (24)
+  - documentation (2)
+  - other (6)
+  - workflows (17)
 
 - kettle-jem-template-20260728-001 - Generated Ruby workflows now use clearer
   setup-ruby-flash planning and can prepare appraisal-only jobs without
